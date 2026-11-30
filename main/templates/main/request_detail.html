@@ -1,0 +1,9 @@
+{% extends "main/base.html" %}
+{% block content %}
+<h1>{{ item.title }}</h1>
+<p>Категория: {{ item.category.name }} | Статус: {{ item.get_status_display }}</p>
+<p>Создано: {{ item.created_at|date:"d.m.Y H:i" }} | Изменено: {{ item.updated_at|date:"d.m.Y H:i" }}</p>
+<p>Автор: {{ item.name }} ({{ item.email }})</p>
+{{ item.message|linebreaks }}
+<a href="{% url 'request_list' %}">К списку обращений</a>
+{% endblock %}

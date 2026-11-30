@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>Статистика системы</h1>
+
+<div class="row g-3 mt-3">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Сотрудников</h5>
+            <h2>{{ people_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Устройств</h5>
+            <h2>{{ devices_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Всего событий</h5>
+            <h2>{{ events_count }}</h2>
+        </div>
+    </div>
+</div>
+
+<p class="mt-4 text-success">
+    Разрешено проходов: {{ granted_count }}
+</p>
+<p class="text-danger">
+    Отказано в доступе: {{ denied_count }}
+</p>
+{% endblock %}

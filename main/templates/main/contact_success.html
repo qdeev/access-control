@@ -1,0 +1,10 @@
+{% extends "main/base.html" %}
+{% block content %}
+<h1>Обращение сохранено в базе данных</h1>
+<p>Номер: {{ data.pk }}. Тема: {{ data.title }}</p>
+<p>Категория: {{ data.category.name }}. Статус: {{ data.get_status_display }}</p>
+<p>Создано: {{ data.created_at|date:"d.m.Y H:i" }}</p>
+<p>{{ data.message|linebreaksbr }}</p>
+<a href="{% url 'contact' %}">Создать ещё одно</a>
+{% if user.is_staff %}<a href="{% url 'request_list' %}">Список обращений</a>{% endif %}
+{% endblock %}

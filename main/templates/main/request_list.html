@@ -1,0 +1,11 @@
+{% extends "main/base.html" %}
+{% block content %}
+<h1>Мои и доступные обращения</h1>
+{% for item in items %}
+<article class="support-form mb-3">
+<h2><a href="{% url 'request_detail' item.pk %}">{{ item.title }}</a></h2>
+<p>{{ item.message|truncatechars:120 }}</p>
+<small>{{ item.category.name }} | {{ item.get_status_display }} | {{ item.created_at|date:"d.m.Y H:i" }}</small>
+</article>
+{% empty %}<p>Отправленных обращений пока нет.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ subtitle }}</p>
+<p>Сегодня: {{ current_date|date:"d.m.Y" }}</p>
+
+{% if user.is_authenticated %}
+<p>Вы вошли как {{ user.username }}.</p>
+{% else %}
+<p>Для работы с системой войдите в учётную запись.</p>
+{% endif %}
+
+<p>Название системы: {{ cleaned_text|capfirst }}</p>
+<p>Длина исходной строки: {{ raw_text|length }}</p>
+<p>Краткое название: {{ cleaned_text|truncatechars:18 }}</p>
+
+{% if user.is_staff %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Сотрудник</th>
+            <th>Устройство</th>
+            <th>Дата</th>
+            <th>Результат</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.person.full_name }}</td>
+            <td>{{ event.device.name }}</td>
+            <td>{{ event.timestamp|date:"d.m.Y H:i" }}</td>
+            <td>
+                {% if event.is_granted %}
+                    <span class="badge bg-success">Разрешено</span>
+                {% else %}
+                    <span class="badge bg-danger">Отказано</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'event_detail' event.pk %}">
+                    Подробнее
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Событий пока нет</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Подробный журнал доступен только администратору.</p>
+{% endif %}
+
+{% endblock %}

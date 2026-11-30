@@ -1,0 +1,18 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>Событие доступа №{{ event.pk }}</h1>
+
+<p>Сотрудник: {{ event.person.full_name }}</p>
+<p>Устройство: {{ event.device.name }}</p>
+<p>Расположение: {{ event.device.location }}</p>
+<p>Дата: {{ event.timestamp|date:"d.m.Y H:i:s" }}</p>
+
+{% if event.is_granted %}
+<div class="alert alert-success">Доступ разрешён</div>
+{% else %}
+<div class="alert alert-danger">Доступ запрещён</div>
+{% endif %}
+
+<a href="/">Вернуться к журналу</a>
+{% endblock %}

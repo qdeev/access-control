@@ -1,0 +1,9 @@
+{% extends "main/base.html" %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" class="support-form">{% csrf_token %}
+{{ form.as_p }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button type="submit">Зарегистрироваться</button></form>
+<p><a href="{% url 'login' %}">Вход</a> | <a href="{% url 'register' %}">Регистрация</a></p>
+{% endblock %}

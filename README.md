@@ -20,7 +20,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Все параметры перечислены в `.env.example`. Этот файл служит примером: переменные задаются в окружении, автоматически `.env` не загружается. Не публикуйте пароли и SECRET_KEY.
+Все параметры перечислены в `.env.example`. Можно скопировать пример в `.env`. Настройки читаются из окружения, затем `.env.local` и `.env`; существующие переменные окружения имеют приоритет. Не публикуйте пароли и SECRET_KEY.
 
 ## Проверка
 
@@ -47,3 +47,7 @@ python manage.py test main --settings=access_control.test_settings
 ## Публикация
 
 На хостинге задайте постоянный DJANGO_SECRET_KEY, DJANGO_DEBUG=false, DJANGO_ALLOWED_HOSTS и DJANGO_CSRF_TRUSTED_ORIGINS для своего HTTPS-домена, а также параметры удалённой PostgreSQL. Настройка WSGI-сервера, статики и переноса данных выполняется отдельно при развёртывании.
+
+## Neon PostgreSQL
+
+Для существующего проекта выполните `npx neon login`, затем `npx neon env pull --service postgres`. CLI сохранит `DATABASE_URL` в `.env.local`. Django использует этот URL (включая параметры SSL) вместо PGHOST/PGUSER и остальных PG-переменных. Файлы окружения и `.neon` исключены из Git. Задайте DJANGO_SECRET_KEY, выполните `python manage.py migrate`, затем `python manage.py runserver`. На хостинге задайте DATABASE_URL в настройках окружения. Локальные данные автоматически в Neon не переносятся.

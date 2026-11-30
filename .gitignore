@@ -17,3 +17,8 @@ report_restyle/
 github_upload/
 .idea/
 .vscode/
+.neon
+node_modules/
+
+node_modules/
+.neon

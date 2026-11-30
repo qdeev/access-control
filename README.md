@@ -51,3 +51,7 @@ python manage.py test main --settings=access_control.test_settings
 ## Neon PostgreSQL
 
 Для существующего проекта выполните `npx neon login`, затем `npx neon env pull --service postgres`. CLI сохранит `DATABASE_URL` в `.env.local`. Django использует этот URL (включая параметры SSL) вместо PGHOST/PGUSER и остальных PG-переменных. Файлы окружения и `.neon` исключены из Git. Задайте DJANGO_SECRET_KEY, выполните `python manage.py migrate`, затем `python manage.py runserver`. На хостинге задайте DATABASE_URL в настройках окружения. Локальные данные автоматически в Neon не переносятся.
+
+## Render
+
+Build: `bash build.sh`. Start: `python manage.py migrate --noinput && gunicorn access_control.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120`. Environment: DATABASE_URL, DJANGO_SECRET_KEY, DJANGO_DEBUG=false. RENDER_EXTERNAL_HOSTNAME is supplied by Render and configures allowed hosts, trusted CSRF origins and HTTPS. Static files use WhiteNoise.
